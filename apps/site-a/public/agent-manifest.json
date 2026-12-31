@@ -1,0 +1,57 @@
+{
+  "brand": "Pactway",
+  "networks": [
+    {
+      "name": "pactway",
+      "front_man": "pactway_host",
+      "hocon": "./pactway.network.json",
+      "description": "Compare event venue and catering offers, check the current brief and explain the negotiated total.",
+      "tags": [
+        "orchestrator"
+      ],
+      "sample_queries": [
+        "What is my event budget and which agents can I use?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [
+    "https://pactway-atrium.vercel.app",
+    "https://pactway-sprig.vercel.app",
+    "https://pactway-foundry.onrender.com"
+  ],
+  "deployment": {
+    "mode": "static",
+    "direct_byok": true,
+    "self_contained_runtime": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "read_state"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "pactway",
+        "front_man": "pactway_host",
+        "url": "pactway",
+        "aliases": [
+          "pactway"
+        ]
+      }
+    ],
+    "imports": []
+  }
+}

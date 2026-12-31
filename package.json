@@ -1,0 +1,23 @@
+{
+  "name": "pactway",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/build.js --local && node scripts/serve.js",
+    "test": "node --test tests/*.test.js",
+    "browser": "node tests/browser.js"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "^6.0.2",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "lucide": "^1.98.0",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

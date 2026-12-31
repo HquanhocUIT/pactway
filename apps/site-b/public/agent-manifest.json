@@ -1,0 +1,53 @@
+{
+  "brand": "Atrium Hall",
+  "networks": [
+    {
+      "name": "atrium",
+      "front_man": "atrium_host",
+      "hocon": "./atrium.network.json",
+      "description": "Report Atrium Hall venue prices, restrictions and demo reservations.",
+      "tags": [
+        "venue"
+      ],
+      "sample_queries": [
+        "What are your rates and limits?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static",
+    "direct_byok": true,
+    "self_contained_runtime": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "read_state"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "atrium",
+        "front_man": "atrium_host",
+        "url": "atrium",
+        "aliases": [
+          "atrium"
+        ]
+      }
+    ],
+    "imports": []
+  }
+}

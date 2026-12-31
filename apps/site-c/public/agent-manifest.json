@@ -1,0 +1,53 @@
+{
+  "brand": "Sprig Kitchen",
+  "networks": [
+    {
+      "name": "sprig",
+      "front_man": "sprig_host",
+      "hocon": "./sprig.network.json",
+      "description": "Report Sprig Kitchen catering prices, restrictions and demo reservations.",
+      "tags": [
+        "catering"
+      ],
+      "sample_queries": [
+        "What are your rates and limits?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.openai.com/v1",
+    "byok_router": "https://api.openai.com/v1",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "allowed_peers": [],
+  "deployment": {
+    "mode": "static",
+    "direct_byok": true,
+    "self_contained_runtime": true
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "read_state"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sprig",
+        "front_man": "sprig_host",
+        "url": "sprig",
+        "aliases": [
+          "sprig"
+        ]
+      }
+    ],
+    "imports": []
+  }
+}

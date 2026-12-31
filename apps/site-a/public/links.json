@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "networks": {
+    "pactway": {
+      "atrium": "https://pactway-atrium.vercel.app/atrium",
+      "sprig": "https://pactway-sprig.vercel.app/sprig"
+    }
+  }
+}

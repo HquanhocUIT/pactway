@@ -1,0 +1,11 @@
+.work/
+.reference/
+node_modules/
+dist/
+.vercel/
+.env*
+media/
+rules.md
+resource.md
+*.log
+.work-render-headers.json

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pactway · Event planner</title>
+<link rel="agent-manifest" href="/agent-manifest.json"><link rel="icon" href="/icon.svg">
+<link rel="stylesheet" href="/styles.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+<header><nav><a class="logo" href="/"><img src="/icon.svg" width="36" alt="">Pactway</a>
+<div id="tabs"><button id="planner" class="active"><i data-lucide="workflow"></i>Planner</button><button id="inspect"><i data-lucide="terminal"></i>Protocol inspector</button></div>
+<button id="ai" aria-controls="assistant"><i data-lucide="sparkles"></i>AI settings</button>
+<a class="source" href="https://github.com/HquanhocUIT/pactway" target="_blank" rel="noopener"><i data-lucide="code-xml"></i> Source</a>
+</nav></header>
+<main id="app"></main>
+<footer><span>Pactway &nbsp; / &nbsp; Open Agentic Web</span><a href="/agent-manifest.json">Manifest ↗</a><a href="/links.json">Links ↗</a><a href="/runtime/engine.js">Runtime ↗</a><a href="/adapter.js">Adapter ↗</a></footer>
+<dialog id="modal"><article></article></dialog>
+<aside id="assistant" class="card" hidden><article>
+<button class="close" aria-label="Close" autofocus>×</button>
+<h2>Ask the agents</h2><p>Optional AI assistant. Your key stays in this tab and goes only to the selected router. The planner always checks prices locally.</p>
+<div class="pair"><label>Router<select id="router"><option value="https://api.openai.com/v1">OpenAI</option><option value="https://openrouter.ai/api/v1">OpenRouter</option></select></label>
+<label>Model<input id="model" value="gpt-4o-mini"></label></div>
+<form id="credentials"><label>API key<input type="password" autocomplete="off" id="key" data-agent-check="key" placeholder="Session only"></label>
+<div class="row"><button type="button" id="save" class="green" data-agent-check="key-save">Save key</button><button type="button" id="forget">Forget key</button></div></form>
+<p role="status" id="status">No key connected.</p>
+<div id="messages" aria-live="polite"></div>
+<label>Message<textarea id="ask" rows="2" data-agent-check="input" placeholder="What constraints are active?"></textarea></label>
+<button class="green" id="send" data-agent-check="send">Send</button>
+</article></aside>
+</body></html>
