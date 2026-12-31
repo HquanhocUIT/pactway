@@ -10,7 +10,7 @@
     "build": "node scripts/build.js",
     "dev": "node scripts/build.js --local && node scripts/serve.js",
     "test": "node --test tests/*.test.js",
-    "browser": "node tests/browser.js"
+    "browser": "node tests/browser.js && node tests/fallback.js"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.2",

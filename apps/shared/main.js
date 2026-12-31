@@ -78,6 +78,8 @@ const manifest = await read('/agent-manifest.json'),
 const network = await read(entry.hocon)
 const run = (action) => invoke(network, entry, action)
 assistant()
+$('#ai').disabled = false
+$('#tabs').inert = false
 function dialog(title, body) {
   modal.querySelector('article').innerHTML =
     '<button class="close" aria-label="Close">×</button><h2>' +

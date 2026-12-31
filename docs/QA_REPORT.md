@@ -10,8 +10,10 @@ A fresh Chrome context exercised the live Vercel and Render sites. The same flow
 | Independent storage | Empty first-party ledger before approval, $640 entry after approval and reload |
 | Separate approval | Two receipts in exported JSON |
 | Cancellation | Venue record disappears in the already-open provider tab |
+| 9 PM recovery | Atrium declined, Foundry replaced it and the kitchen stayed within budget |
+| Router isolation | An intercepted model request used a stand-in key. No peer request included it. |
 | Mobile | No document-level horizontal overflow at 390 × 844 |
-| Stage 1 | Main public site passed the upstream file and Chrome checks with scripted model responses |
+| Stage 1 | All four public sites passed the upstream file and Chrome checks with scripted model responses |
 
 The reference engine initially rejected a missing toolbox declaration. The generated graph now includes the registered website_read_state tool. The API key is held only by an in-memory engine instance. No funded model request was performed. The competition checker treats a missing test credential as an informational skip. The checker exercises the assistant. The cross-site demo, consent gates, receipt verification and cancellation are tested separately by Playwright.
 

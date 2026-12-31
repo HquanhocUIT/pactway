@@ -12,6 +12,7 @@ for (const [i, id] of ['a', 'b', 'c', 'd'].entries()) {
       if (
         !/^[\w.\/-]+$/.test(file) ||
         file.includes('..') ||
+        file.split('/').some((part) => part.startsWith('.')) ||
         !fs.statSync(base + file, { throwIfNoEntry: false })?.isFile()
       ) {
         res.writeHead(404)
