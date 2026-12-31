@@ -14,7 +14,6 @@
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^6.0.2",
-    "@fontsource-variable/manrope": "^6.0.0",
     "esbuild": "^0.28.2",
     "lucide": "^1.98.0",
     "playwright": "^1.66.1",

@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pactway · Record your explanation</title>
+    <style>
+      body {
+        font: 16px/1.45 system-ui;
+        background: #112922;
+        color: #f4f8f1;
+        max-width: 960px;
+        margin: 1em auto;
+        text-align: center;
+      }
+      video {
+        width: 100%;
+        max-height: 54vh;
+      }
+      h1 {
+        font-size: 21px;
+      }
+      p {
+        margin: 6px;
+      }
+      button,
+      a {
+        font: inherit;
+        display: inline-block;
+        padding: 10px 20px;
+        margin: 6px;
+        background: #c8fa9b;
+        color: #152921;
+        border: 0;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+      button:disabled {
+        opacity: 0.5;
+      }
+      #current {
+        font-size: 24px;
+        font-weight: 650;
+        min-height: 3em;
+      }
+      #next {
+        color: #b1c7bd;
+        min-height: 2em;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Pactway · Record your own English explanation</h1>
+    <video muted playsinline controls></video>
+    <p id="current"></p>
+    <p id="next"></p>
+    <button id="start">Record with microphone</button
+    ><button id="cancel" disabled>Cancel</button>
+    <a id="download" hidden>Download your video</a>
+    <p id="status">
+      Use desktop Chrome. Your recording stays here. Review the downloaded file
+      before publishing.
+    </p>
+    <script>
+      const cues = __CUES__
+      const video = document.querySelector('video'),
+        $ = (id) => document.getElementById(id)
+      video.src = URL.createObjectURL(
+        new Blob(
+          [Uint8Array.from(atob('__FOOTAGE__'), (c) => c.charCodeAt(0))],
+          { type: 'video/mp4' },
+        ),
+      )
+      function promptLine() {
+        const i = cues.findLastIndex(([t]) => t <= video.currentTime)
+        $('current').textContent = cues[i][1]
+        $('next').textContent = cues[i + 1]?.[1] || 'End of demo'
+      }
+      promptLine()
+      video.ontimeupdate = promptLine
+      let mic,
+        rec,
+        discard = false
+      function reset() {
+        mic?.getTracks().forEach((t) => t.stop())
+        video.pause()
+        video.controls = true
+        $('start').disabled = false
+        $('cancel').disabled = true
+      }
+      $('start').onclick = async () => {
+        try {
+          $('start').disabled = true
+          discard = false
+          video.pause()
+          video.controls = false
+          video.currentTime = 0
+          mic = await navigator.mediaDevices.getUserMedia({ audio: true })
+          for (let n = 3; n; n--) {
+            $('status').textContent = 'Starting in ' + n
+            await new Promise((r) => setTimeout(r, 1000))
+          }
+          const type = [
+            'video/mp4;codecs=avc1.42E032,mp4a.40.2',
+            'video/webm;codecs=vp9,opus',
+            'video/webm',
+          ].find((t) => MediaRecorder.isTypeSupported(t))
+          const chunks = []
+          await video.play()
+          const stream = new MediaStream([
+            ...video.captureStream().getVideoTracks(),
+            ...mic.getAudioTracks(),
+          ])
+          if (!stream.getVideoTracks().length)
+            throw Error('No video track available.')
+          rec = new MediaRecorder(stream, {
+            mimeType: type,
+            videoBitsPerSecond: 6500000,
+          })
+          rec.ondataavailable = (e) => {
+            if (e.data.size) chunks.push(e.data)
+          }
+          rec.onstop = () => {
+            reset()
+            if (discard || !chunks.length) {
+              $('status').textContent = 'Recording cancelled.'
+              return
+            }
+            const a = $('download')
+            a.href = URL.createObjectURL(new Blob(chunks, { type }))
+            a.download =
+              'Pactway-my-voice.' +
+              (type.startsWith('video/mp4') ? 'mp4' : 'webm')
+            a.hidden = false
+            $('status').textContent =
+              'Recording ready. Download and check your audio before uploading.'
+          }
+          rec.start()
+          $('cancel').disabled = false
+          $('status').textContent =
+            'Recording your microphone. Read the bold line aloud.'
+        } catch (e) {
+          reset()
+          $('status').textContent = e.message
+        }
+      }
+      $('cancel').onclick = () => {
+        discard = true
+        rec.stop()
+      }
+      video.onended = () => {
+        if (rec?.state === 'recording') rec.stop()
+      }
+    </script>
+  </body>
+</html>
